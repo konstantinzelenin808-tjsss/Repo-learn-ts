@@ -50,7 +50,7 @@ function toWords(number:number | string , asOrdinal:boolean):string {
 }
 
 function generateWords(number:number, words:string[] = []) {
-    var remainder: number, word:string,
+    var remainder: number, word:string;
 
 
     // We’re done
