@@ -22,6 +22,7 @@ var TENTHS_LESS_THAN_HUNDRED:string[] = [
     'zero', 'ten', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'
 ];
 
+
 /**
  * Converts an integer into words.
  * If number is decimal, the decimals will be removed.
@@ -30,9 +31,9 @@ var TENTHS_LESS_THAN_HUNDRED:string[] = [
  * @param {boolean} [asOrdinal] - Deprecated, use toWordsOrdinal() instead!
  * @returns {string}
  */
-function toWords(number, asOrdinal) {
-    var words;
-    var num = parseInt(number, 10);
+function toWords(number:number | string , asOrdinal:boolean):string {
+    var words:string;
+    var num:number = parseInt(number, 10);
 
     if (!isFinite(num)) {
         throw new TypeError(
@@ -48,12 +49,12 @@ function toWords(number, asOrdinal) {
     return asOrdinal ? makeOrdinal(words) : words;
 }
 
-function generateWords(number) {
-    var remainder, word,
-        words = arguments[1];
+function generateWords(number:number, words:string[] = []) {
+    var remainder: number, word:string;
+
 
     // We’re done
-    if (number `===` 0) {
+    if (number === 0) {
         return !words ? 'zero' : words.join(' ').replace(/,$/, '');
     }
     // First run
